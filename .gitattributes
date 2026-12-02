@@ -1,0 +1,3 @@
+# Keep LF line endings in the repo so this matches the copy deployed from
+# tinker01-stacks, whatever editor or OS the file was last saved on.
+* text=auto eol=lf
