@@ -25,12 +25,14 @@ using a password the user types in. Nothing secret is embedded in the page.
 
 ## Copies of the page
 
-The page exists in three places. Keep them identical:
+`ironlog.html` in this repo is the source of truth. Change it here, then
+deploy. The other copies are deploy targets and are never edited directly:
 
-1. `ironlog.html` in this repo
-2. `caddy/sites/ironlog/index.html` in `doublej812/tinker01-stacks`
-3. `~/stacks/caddy/sites/ironlog/index.html` on tinker01. `~/stacks` is
-   **not** a git checkout, so edits made there are recorded nowhere.
+- `~/stacks/caddy/sites/ironlog/index.html` on tinker01. `~/stacks` is
+  **not** a git checkout, so edits made there are recorded nowhere.
+- `caddy/sites/ironlog/index.html` in `doublej812/tinker01-stacks`, until
+  it's replaced with a pointer here (see `PLAN.md`). Until then, keep it
+  identical after each deploy.
 
 ## Testing
 
@@ -38,17 +40,17 @@ Open `ironlog.html` in a browser. Sync only works on the tailnet.
 
 ## Deploying to tinker01
 
-Back up the current page, upload the new one next to the served folder, then
-move it into place in one step so a half-written file is never served.
-Caddy serves straight from disk, so no restart is needed.
-
 ```bash
-scp ironlog.html tinker01:stacks/caddy/sites/.ironlog-index.html.new
-ssh tinker01 's=~/stacks/caddy/sites; cp -p $s/ironlog/index.html $s/ironlog.index.html.bak-$(date +%Y%m%d-%H%M%S) && chmod 664 $s/.ironlog-index.html.new && mv $s/.ironlog-index.html.new $s/ironlog/index.html'
+./deploy.sh --check   # read-only: is the served page the repo's page?
+./deploy.sh           # deploy the committed ironlog.html
 ```
 
-Verify: `curl -s https://ironlog.hepp.dev/ | md5` must equal `md5 -q ironlog.html`.
-Then update the `tinker01-stacks` copy to match.
+The script refuses uncommitted or CRLF content, and does nothing if the page
+is already live. It backs up the live page next to the served folder, uploads
+the new one, moves it into place in one step so a half-written file is never
+served, then checks the file on disk and the served page against the repo. On
+a mismatch it prints the rollback command. Caddy serves straight from disk, so
+no restart is needed. Needs the tailnet and `ssh tinker01`.
 
 ## Conventions
 
@@ -61,6 +63,7 @@ Then update the `tinker01-stacks` copy to match.
 ## Never
 
 - Never commit secrets, passwords, keys or IP addresses. **This repo is public.**
-- Never edit the copy on the box without committing it back to the repos.
+- Never edit the page on the box or in `tinker01-stacks`. Change
+  `ironlog.html` here and deploy it.
 - Never put backups inside `sites/ironlog/`, because Caddy serves that folder.
 - Never commit CRLF line endings.

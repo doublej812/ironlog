@@ -1,7 +1,7 @@
 # Iron Log — plan
 
-**Next up:** Decide which repo is the single source of truth for the page
-(this one or `tinker01-stacks`), then make deploys flow from it.
+**Next up:** Replace the page in `tinker01-stacks` with a pointer to this
+repo, then run the next real deploy through `./deploy.sh`.
 
 Statuses: `[todo]` `[doing]` `[done]` `[blocked]`
 
@@ -17,11 +17,13 @@ Statuses: `[todo]` `[doing]` `[done]` `[blocked]`
 
 ## Milestone 2 — One source of truth
 
-- [todo] Decide the canonical home for the page: this repo, or
-  `tinker01-stacks/caddy/sites/ironlog/index.html`
-- [todo] Remove the other copy, or sync it automatically from the canonical one
-- [todo] Script the deploy (backup, upload, swap into place, checksum check)
-  instead of running the commands in `CLAUDE.md` by hand
+- [done] Decide the canonical home for the page: this repo (see Decisions)
+- [todo] In `tinker01-stacks`, replace `caddy/sites/ironlog/index.html` with a
+  README pointing here, and ignore that path so the box's copy can't be
+  committed there
+- [doing] Script the deploy: `deploy.sh` does backup, upload, swap into place
+  and checksum checks. `--check` is verified against production; the upload
+  path hasn't run for real yet
 - [todo] Decide what to do with the GitHub Pages site: turn it off, or keep it
   as an offline demo (its sync points at the tailnet API)
 - [todo] Delete the deploy backup on the box once the new page has proven out:
@@ -41,4 +43,9 @@ Statuses: `[todo]` `[doing]` `[done]` `[blocked]`
   readable diffs.
 - **2026-12-01** — Treat the live tinker01 copy as the version of record.
   *Reason:* it's the one in daily use; this repo had fallen behind by about
-  750 lines.
+  750 lines. *(Superseded by the next entry once the copies matched.)*
+- **2026-12-01** — This repo is the single source of truth for the page. The
+  copies on tinker01 and in `tinker01-stacks` are deploy targets, never edited
+  directly. *Reason:* the page's history and the planning files live here;
+  `tinker01-stacks` stays infrastructure config. Rebuilding the box needs both
+  repos, and `deploy.sh` covers the page.
