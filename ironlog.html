@@ -4,23 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>Iron Log</title>
 <style>
 :root {
-  --gold: #c8a96e;
-  --bg: #0d0d0d;
-  --bg2: #111111;
-  --bdr: #222222;
-  --bdr2: #2a2a2a;
-  --tx: #e8e0d0;
-  --tx2: #888888;
-  --tx3: #444444;
-  --grn: #5adc5a;
-  --grn-bg: #0a1f0a;
-  --red: #dc5a5a;
-  --red-bg: #1f0a0a;
+  /* Light theme (was dark/gold). --gold is kept as the variable name even
+     though the value is now blue — saves cascading renames across every rule
+     and inline style. Read it as "accent color, whatever that is." */
+  --gold:   #1e6fd9;  /* accent (was gold) — used for tabs, weights, section labels, current-ex card */
+  --bg:     #ffffff;  /* page background */
+  --bg2:    #f5f7fa;  /* card / surface background */
+  --bdr:    #d6dbe1;  /* primary border */
+  --bdr2:   #c4cad2;  /* input / secondary border */
+  --tx:     #111111;  /* main text — near-black */
+  --tx2:    #4a4a4a;  /* secondary text */
+  --tx3:    #8a8a8a;  /* tertiary / labels */
+  --grn:    #16793c;
+  --grn-bg: #e8f7ee;
+  --red:    #c4302b;
+  --red-bg: #fdecea;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
@@ -41,7 +45,7 @@ body {
 .sync-badge { font-size: 8px; letter-spacing: 1px; padding: 4px 8px; border: 1px solid; text-transform: uppercase; white-space: nowrap; }
 .sync-badge.connected { color: var(--grn); border-color: #2a5a2a; background: var(--grn-bg); }
 .sync-badge.disconnected { color: var(--tx3); border-color: var(--bdr2); }
-.sync-badge.syncing { color: var(--gold); border-color: #3a3020; }
+.sync-badge.syncing { color: var(--gold); border-color: #cfdff7; }
 .tabs { display: flex; gap: 4px; }
 .tab {
   background: transparent; color: var(--gold); border: 1px solid var(--gold);
@@ -57,14 +61,14 @@ body {
 .flash.err { background: var(--red-bg); border-bottom: 1px solid #5a2a2a; color: var(--red); display: block; }
 .sec { padding: 18px; }
 .sec-lbl { font-size: 9px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
-.lbl { display: block; font-size: 8px; letter-spacing: 2px; color: var(--tx3); text-transform: uppercase; margin-bottom: 4px; }
+.lbl { display: block; font-size: 9px; letter-spacing: 2px; color: #2a2a2a; text-transform: uppercase; margin-bottom: 4px; font-weight: 700; }
 input, select, textarea {
-  background: #141414; border: 1px solid var(--bdr2); color: var(--tx);
+  background: #fafbfc; border: 1px solid var(--bdr2); color: var(--tx);
   padding: 10px 11px; font-family: 'Courier New', Courier, monospace;
   font-size: 14px; width: 100%; outline: none;
   -webkit-appearance: none; appearance: none; border-radius: 0;
 }
-input::placeholder, textarea::placeholder { color: #333; }
+input::placeholder, textarea::placeholder { color: #9aa0a8; }
 textarea { resize: vertical; }
 .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
@@ -72,12 +76,12 @@ textarea { resize: vertical; }
 .ac-wrap { position: relative; }
 .ac-list {
   position: absolute; top: 100%; left: 0; right: 0;
-  background: #1a1a1a; border: 1px solid var(--bdr2); border-top: none;
+  background: #f0f3f7; border: 1px solid var(--bdr2); border-top: none;
   z-index: 100; max-height: 180px; overflow-y: auto; display: none;
 }
 .ac-list.open { display: block; }
-.ac-item { padding: 10px 12px; font-size: 13px; cursor: pointer; color: var(--tx); border-bottom: 1px solid #1e1e1e; }
-.ac-item:active { background: #2a2a2a; }
+.ac-item { padding: 10px 12px; font-size: 13px; cursor: pointer; color: var(--tx); border-bottom: 1px solid #e5e8ec; }
+.ac-item:active { background: #c4cad2; }
 .btn-gold {
   background: var(--gold); color: var(--bg); border: none;
   padding: 12px 24px; font-family: 'Courier New', Courier, monospace;
@@ -89,7 +93,7 @@ textarea { resize: vertical; }
   font-size: 9px; letter-spacing: 2px; cursor: pointer;
 }
 .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.entry-row { display: flex; align-items: center; border-bottom: 1px solid #181818; padding: 10px 0; gap: 10px; }
+.entry-row { display: flex; align-items: center; border-bottom: 1px solid #e5e8ec; padding: 10px 0; gap: 10px; }
 .entry-main { flex: 1; cursor: pointer; }
 .entry-name { font-weight: 700; font-size: 13px; }
 .entry-hint { font-size: 9px; color: var(--tx3); margin-left: 4px; }
@@ -99,13 +103,13 @@ textarea { resize: vertical; }
 .entry-bw { color: #444; font-size: 11px; }
 .entry-notes { color: #444; margin-left: 8px; font-size: 11px; }
 .del-btn { background: transparent; border: none; color: var(--tx3); cursor: pointer; font-size: 18px; padding: 4px 8px; }
-.edit-wrap { border-bottom: 1px solid #181818; padding: 12px 0; }
+.edit-wrap { border-bottom: 1px solid #e5e8ec; padding: 12px 0; }
 .pr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
-.pr-card { border: 1px solid #1e1e1e; padding: 9px 11px; background: var(--bg2); }
+.pr-card { border: 1px solid #e5e8ec; padding: 9px 11px; background: var(--bg2); }
 .pr-name { font-size: 8px; color: #444; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 3px; }
 .pr-val { font-size: 20px; font-weight: 700; color: var(--gold); }
 .pr-unit { font-size: 9px; color: #555; margin-left: 2px; }
-.empty { color: #2a2a2a; font-size: 12px; padding: 8px 0; }
+.empty { color: #8a8a8a; font-size: 12px; padding: 8px 0; }
 .filter-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
 .filter-lbl { font-size: 9px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
 .filter-ct { font-size: 9px; color: var(--tx3); margin-left: auto; }
@@ -119,18 +123,75 @@ textarea { resize: vertical; }
 .step-title { font-size: 11px; font-weight: 700; color: var(--tx); margin-bottom: 5px; letter-spacing: 1px; }
 .step-desc { font-size: 11px; color: var(--tx2); line-height: 1.7; }
 .code-block {
-  background: #0a0a0a; border: 1px solid var(--bdr);
-  padding: 10px 12px; font-size: 10px; color: #aaa;
+  background: #f5f7fa; border: 1px solid var(--bdr);
+  padding: 10px 12px; font-size: 10px; color: #4a4a4a;
   overflow-x: auto; white-space: pre; margin: 8px 0;
   max-height: 150px; overflow-y: auto; line-height: 1.5;
 }
-.link { color: #6a9fcf; }
+.link { color: #1e6fd9; }
 .status-msg { font-size: 10px; letter-spacing: 1px; padding: 6px 0; }
 .status-msg.ok { color: var(--grn); }
 .status-msg.err { color: var(--red); }
 .status-msg.info { color: var(--tx2); }
-.divider { border-top: 1px solid #1e1e1e; margin: 14px 0; }
-.footer { padding: 0 18px; font-size: 9px; color: #1e1e1e; letter-spacing: 1px; margin-top: 16px; }
+.divider { border-top: 1px solid #e5e8ec; margin: 14px 0; }
+.footer { padding: 0 18px; font-size: 9px; color: #e5e8ec; letter-spacing: 1px; margin-top: 16px; }
+
+/* ===== Plan tab — templates, builder, active workout ===== */
+.plan-list-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.plan-card {
+  background: var(--bg2); border: 1px solid var(--bdr);
+  padding: 14px; margin-bottom: 10px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.plan-card:active { background:#e5e8ec; }
+.plan-card-main { flex:1; min-width:0; }
+.plan-card-name { font-weight:700; font-size:14px; color:var(--tx); margin-bottom:3px; }
+.plan-card-meta { font-size:10px; color:var(--tx2); letter-spacing:1px; }
+.plan-card-actions { display:flex; gap:6px; flex-shrink:0; }
+.plan-card-actions .btn-ghost { padding:7px 11px; font-size:8px; }
+
+.builder-row {
+  background: var(--bg2); border: 1px solid var(--bdr);
+  padding: 10px; margin-bottom: 8px;
+}
+.builder-row-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.builder-row-num { font-size:9px; color:var(--gold); letter-spacing:2px; }
+.builder-grid { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px; }
+.builder-grid input { padding:8px 10px; font-size:13px; }
+
+.active-ex-card {
+  background: var(--bg2); border: 1px solid var(--gold);
+  padding: 18px 16px; margin-bottom: 16px;
+}
+.active-ex-eyebrow { font-size:8px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:6px; }
+.active-ex-name { font-size:22px; font-weight:700; color:var(--tx); margin-bottom:6px; letter-spacing:0.5px; }
+.active-ex-target { font-size:11px; color:var(--tx2); letter-spacing:1px; }
+.active-set-counter { font-size:9px; color:var(--gold); letter-spacing:3px; text-transform:uppercase; margin-top:10px; padding-top:10px; border-top:1px solid #e5e8ec; }
+
+.progress-bar { display:flex; gap:4px; margin-top:10px; }
+.progress-dot { flex:1; height:4px; background:#e5e8ec; }
+.progress-dot.done { background:var(--gold); }
+.progress-dot.active { background:#cfdff7; }
+
+.workout-summary {
+  background: var(--bg2); border: 1px solid var(--bdr);
+  padding: 12px 14px; margin-bottom: 12px; font-size:11px; color:var(--tx2); line-height:1.7;
+}
+.workout-summary b { color:var(--tx); font-weight:700; }
+
+.set-row {
+  display:flex; align-items:center; gap:10px;
+  padding:8px 0; border-bottom:1px solid #e5e8ec; font-size:12px; color:var(--tx2);
+}
+.set-row-num { font-size:9px; letter-spacing:2px; color:var(--tx3); width:48px; flex-shrink:0; }
+.set-row.done .set-row-num { color:var(--gold); }
+.set-row-vals { flex:1; }
+
+.empty-link {
+  display:inline-block; color:var(--gold); border:1px solid var(--gold);
+  padding:10px 16px; font-size:10px; letter-spacing:2px; text-transform:uppercase;
+  margin-top:14px; cursor:pointer; font-weight:700;
+}
 </style>
 </head>
 <body>
@@ -141,12 +202,13 @@ textarea { resize: vertical; }
       <div class="eyebrow">Iron Log</div>
       <div class="title">WEIGHT TRACKER</div>
     </div>
-    <div id="sync-badge" class="sync-badge disconnected">No Drive</div>
+    <div id="sync-badge" class="sync-badge disconnected">Offline</div>
   </div>
   <div class="tabs">
     <button class="tab active" onclick="setView('log')">Log</button>
     <button class="tab" onclick="setView('history')">History</button>
-    <button class="tab" onclick="setView('drive')">Drive</button>
+    <button class="tab" onclick="setView('plan')">Plan</button>
+    <button class="tab" onclick="setView('drive')">Server</button>
     <button class="tab" onclick="setView('backup')">Backup</button>
   </div>
 </div>
@@ -167,7 +229,7 @@ textarea { resize: vertical; }
         </div>
       </div>
     </div>
-    <div id="last-session" style="display:none;background:#0f0f0f;border:1px solid #1e1e1e;padding:10px 12px;margin-bottom:10px">
+    <div id="last-session" style="display:none;background:#f5f7fa;border:1px solid #e5e8ec;padding:10px 12px;margin-bottom:10px">
       <div style="font-size:8px;letter-spacing:2px;color:var(--tx3);text-transform:uppercase;margin-bottom:6px">Last Session</div>
       <div id="last-session-content"></div>
     </div>
@@ -201,15 +263,55 @@ textarea { resize: vertical; }
   </div>
 </div>
 
-<!-- DRIVE VIEW -->
+<!-- PLAN VIEW -->
+<div id="view-plan" style="display:none">
+  <datalist id="exercise-list"></datalist>
+  <div class="sec">
+
+    <!-- 1. Templates list (default sub-view) -->
+    <div id="plan-list">
+      <div class="plan-list-header">
+        <div class="sec-lbl" style="margin:0">Workouts</div>
+        <button class="btn-gold" style="font-size:9px;padding:8px 14px;letter-spacing:2px" onclick="startBuilder()">+ Build New</button>
+      </div>
+      <div id="templates-container"></div>
+    </div>
+
+    <!-- 2. Builder (create new or edit a template, or build ad-hoc) -->
+    <div id="plan-builder" style="display:none">
+      <div class="sec-lbl" id="builder-title">Build Workout</div>
+      <div class="fld">
+        <label class="lbl">Template Name (optional — save for reuse)</label>
+        <input type="text" id="builder-name" placeholder="e.g. Push Day A">
+      </div>
+      <div id="builder-rows-container"></div>
+      <button class="btn-ghost" style="margin-top:4px;font-size:9px" onclick="addBuilderRow()">+ Add Exercise</button>
+
+      <div class="btn-row" style="margin-top:20px">
+        <button class="btn-gold" onclick="startWorkoutFromBuilder()">▶ Start Workout</button>
+        <button class="btn-ghost" style="color:var(--gold);border-color:#cfdff7" onclick="saveTemplateFromBuilder()">Save Template</button>
+        <button class="btn-ghost" onclick="cancelBuilder()">Cancel</button>
+      </div>
+      <div id="builder-status" style="margin-top:8px"></div>
+    </div>
+
+    <!-- 3. Active workout (step-by-step) — rendered dynamically by renderActiveWorkout -->
+    <div id="plan-active" style="display:none">
+      <div id="active-workout-content"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SERVER SYNC VIEW -->
 <div id="view-drive" style="display:none">
   <div class="sec">
-    <div class="sec-lbl">Google Drive Sync</div>
+    <div class="sec-lbl">tinker01 Sync</div>
 
     <div id="drive-setup">
       <div class="setup-card">
         <div style="font-size:11px;color:var(--tx2);margin-bottom:16px;line-height:1.7">
-          Enter your password to connect. Your data will load automatically every time and save after every entry.
+          Enter your password to connect to the tinker01 server. Your data loads automatically every time and saves after every entry.
         </div>
         <label class="lbl">Password</label>
         <input type="password" id="connect-pw" placeholder="your password" style="font-size:13px;margin-bottom:12px">
@@ -224,17 +326,12 @@ textarea { resize: vertical; }
       <div class="setup-card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
           <div class="sec-lbl" style="margin:0">Connected</div>
-          <div class="sync-badge connected">● Drive Active</div>
+          <div class="sync-badge connected">● tinker01</div>
         </div>
         <div id="drive-info" style="font-size:11px;color:var(--tx2);line-height:1.8;margin-bottom:14px"></div>
         <div class="btn-row">
           <button class="btn-gold" style="font-size:9px;padding:10px 16px;letter-spacing:2px" onclick="driveSave()">↑ Save Now</button>
-          <button class="btn-ghost" style="color:var(--gold);border-color:#3a3020" onclick="driveLoad()">↓ Reload from Drive</button>
-        </div>
-        <div style="border-top:1px solid #1e1e1e;margin-top:14px;padding-top:14px">
-          <div style="font-size:8px;letter-spacing:2px;color:var(--tx3);text-transform:uppercase;margin-bottom:8px">GitHub Pages</div>
-          <div style="font-size:10px;color:var(--tx2);margin-bottom:10px;line-height:1.6">When Claude updates the app, it drops the new file in your Drive. Tap below to push it live to GitHub.</div>
-          <button class="btn-ghost" style="color:#6a9fcf;border-color:#1a2a3a;font-size:9px" onclick="deployToGitHub()">↑ Deploy to GitHub</button>
+          <button class="btn-ghost" style="color:var(--gold);border-color:#cfdff7" onclick="driveLoad()">↓ Reload from Server</button>
         </div>
         <div id="drive-status"></div>
       </div>
@@ -244,7 +341,7 @@ textarea { resize: vertical; }
         <div class="fld"><label class="lbl">New Password</label><input type="password" id="pw-2" placeholder="enter new password" style="font-size:13px"></div>
         <div class="btn-row">
           <button class="btn-ghost" onclick="reconnect()">Save</button>
-          <button class="btn-ghost" style="color:var(--red);border-color:#3a1a1a" onclick="disconnectDrive()">Disconnect</button>
+          <button class="btn-ghost" style="color:var(--red);border-color:#f3c0bd" onclick="disconnectDrive()">Disconnect</button>
         </div>
       </div>
     </div>
@@ -261,7 +358,7 @@ textarea { resize: vertical; }
       <button class="btn-gold" style="font-size:9px;padding:10px 16px;letter-spacing:2px" onclick="copyExport()">Copy All</button>
     </div>
 
-    <div style="border-top:1px solid #1e1e1e;margin-top:20px;padding-top:16px">
+    <div style="border-top:1px solid #e5e8ec;margin-top:20px;padding-top:16px">
       <div class="sec-lbl">Import</div>
       <div style="font-size:10px;color:var(--tx2);margin-bottom:8px;letter-spacing:1px">Paste a previous export below, then tap Import & Merge.</div>
       <textarea id="import-text" placeholder="Paste backup JSON here..." style="height:100px;font-size:11px"></textarea>
@@ -274,72 +371,21 @@ textarea { resize: vertical; }
   </div>
 </div>
 
-<div class="footer">Data saved locally — Drive sync keeps it backed up</div>
+<div class="footer">Data saved locally — synced to tinker01</div>
 
 <script>
 const DEXS = ['Bench Press','Squat','Deadlift','Overhead Press','Barbell Row','Pull-Up','Dumbbell Curl','Tricep Pushdown','Leg Press','Lat Pulldown'];
 const SK = 'ironlog_v2', UK = 'ironlog_gas_url', PK = 'ironlog_pw';
-const HARDCODED_URL = 'https://ironlog.hepp.dev/';
+const TK = 'ironlog_templates';        // localStorage key for saved workout templates
+const WK = 'ironlog_current_workout';  // localStorage key for in-progress workout (resumability)
+const HARDCODED_URL = 'https://ironlog.hepp.dev/api/';
 let logs = [], gasUrl = '', password = '', currentView = 'log';
-
-function makeCode(pw) {
-  const p = (pw || 'YOUR_PASSWORD_HERE').replace(/'/g, "\\'");
-  return `function doGet(e) { return handleRequest(e); }
-function doPost(e) { return handleRequest(e); }
-
-function handleRequest(e) {
-  var SECRET = '${p}';
-  var params = e.parameter || {};
-  var body = {};
-  try { body = JSON.parse(e.postData.contents); } catch(x) {}
-  var key = params.key || body.key || '';
-  if (key !== SECRET) {
-    return ContentService
-      .createTextOutput(JSON.stringify({error:'unauthorized'}))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-  var action = params.action || body.action;
-  var FILE = 'ironlog_backup.json';
-  var files = DriveApp.getFilesByName(FILE);
-  if (action === 'load') {
-    if (files.hasNext()) {
-      return ContentService
-        .createTextOutput(files.next().getBlob().getDataAsString())
-        .setMimeType(ContentService.MimeType.JSON);
-    }
-    return ContentService.createTextOutput('[]').setMimeType(ContentService.MimeType.JSON);
-  }
-  if (action === 'save') {
-    var content = JSON.stringify(body.logs);
-    if (files.hasNext()) { files.next().setContent(content); }
-    else { DriveApp.createFile(FILE, content, MimeType.PLAIN_TEXT); }
-    return ContentService
-      .createTextOutput(JSON.stringify({ok:true}))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-  return ContentService
-    .createTextOutput(JSON.stringify({error:'unknown action'}))
-    .setMimeType(ContentService.MimeType.JSON);
-}`;
-}
-
-function updateCode() {
-  document.getElementById('gas-code').textContent = makeCode(document.getElementById('setup-pw').value);
-}
-
-function copyCode() {
-  const pw = document.getElementById('setup-pw').value;
-  if (!pw) { showFlash('Enter your password first', false); return; }
-  const code = makeCode(pw);
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(code).then(() => showFlash('Code copied!'));
-  } else {
-    const ta = document.createElement('textarea');
-    ta.value = code; document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); document.body.removeChild(ta);
-    showFlash('Code copied!');
-  }
-}
+// Plan-tab state (all device-local; templates do not sync to API in V1)
+let templates = [];                                    // saved templates: [{id, name, exercises:[...]}]
+let currentWorkout = null;                             // in-progress workout (resumable)
+let planSubView = 'list';                              // 'list' | 'builder' | 'active'
+let builderState = { name: '', exercises: [] };        // current builder draft
+let editingTemplateId = null;                          // id of template being edited, or null
 
 function sl(k,v) { try { localStorage.setItem(k,v); } catch(e) {} }
 function gl(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
@@ -353,12 +399,16 @@ function fmtDate(d) { if(!d)return''; const[y,m,day]=d.split('-'); return m+'/'+
 
 function init() {
   logs = loadLogs();
+  templates = loadTemplates();
+  currentWorkout = loadCurrentWorkout();
   gasUrl = gl(UK) || HARDCODED_URL;
   password = gl(PK) || '';
   document.getElementById('f-date').value = todayStr();
-  updateCode();
+  // If there's a workout in progress, default the Plan sub-view to 'active'
+  if (currentWorkout) planSubView = 'active';
   if (gasUrl && password) { showConnected(); driveLoad(true); }
   renderAll();
+  refreshExerciseList();
 }
 
 let flashTimer;
@@ -371,14 +421,15 @@ function showFlash(msg, ok=true) {
 
 function setView(v) {
   currentView = v;
-  ['log','history','drive','backup'].forEach(n => {
+  ['log','history','plan','drive','backup'].forEach(n => {
     document.getElementById('view-'+n).style.display = n===v ? '' : 'none';
   });
   document.querySelectorAll('.tab').forEach((t,i) => {
-    t.classList.toggle('active', ['log','history','drive','backup'][i]===v);
+    t.classList.toggle('active', ['log','history','plan','drive','backup'][i]===v);
   });
   if (v==='history') renderHistory();
   if (v==='backup') renderBackup();
+  if (v==='plan') renderPlan();
 }
 
 function getAllEx() {
@@ -452,10 +503,15 @@ function rowHTML(e, showDate) {
   const ws = e.weight ? `<span class="entry-w">${e.weight} lbs</span>` : `<span class="entry-bw">bodyweight</span>`;
   const ns = e.notes ? `<span class="entry-notes">— ${e.notes}</span>` : '';
   const ds = showDate ? `<span class="entry-dt">${fmtDate(e.date)}</span>` : '';
+  // Per-set entries (from guided workouts) have a set_number; legacy summary entries have a `sets` count.
+  const isPerSet = typeof e.set_number !== 'undefined';
+  const statsLine = isPerSet
+    ? `<span style="color:var(--gold);font-size:9px;letter-spacing:1px;margin-right:6px">SET ${e.set_number}</span>${ws} <span style="color:#333;margin:0 3px">×</span> ${e.reps} reps${ns}`
+    : `${ws} <span style="color:#333;margin:0 3px">×</span> ${e.sets} sets × ${e.reps} reps${ns}`;
   return `<div class="entry-row" id="row-${e.id}">
     <div class="entry-main" onclick="startEdit(${e.id})">
       <div><span class="entry-name">${e.exercise}</span>${ds}<span class="entry-hint">(edit)</span></div>
-      <div class="entry-stats">${ws} <span style="color:#333;margin:0 3px">×</span> ${e.sets} sets × ${e.reps} reps${ns}</div>
+      <div class="entry-stats">${statsLine}</div>
     </div>
     <button class="del-btn" onclick="delEntry(${e.id})">×</button>
   </div>`;
@@ -464,6 +520,28 @@ function rowHTML(e, showDate) {
 function startEdit(id) {
   const e = logs.find(l=>l.id===id); if (!e) return;
   const row = document.getElementById('row-'+id); if (!row) return;
+  const isPerSet = typeof e.set_number !== 'undefined';
+  if (isPerSet) {
+    // Per-set entry: no "sets" field (set number is fixed; tied to its workout).
+    row.outerHTML = `<div class="edit-wrap" id="edit-${id}">
+      <div style="font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Editing — Set ${e.set_number}</div>
+      <div class="g2" style="margin-bottom:8px">
+        <div><label class="lbl">Date</label><input type="date" id="ed-${id}-date" value="${e.date}"></div>
+        <div><label class="lbl">Exercise</label><input type="text" id="ed-${id}-ex" value="${e.exercise.replace(/"/g,'&quot;')}"></div>
+      </div>
+      <div class="g2" style="margin-bottom:8px">
+        <div><label class="lbl">Reps</label><input type="number" id="ed-${id}-reps" value="${e.reps}" min="0" inputmode="numeric"></div>
+        <div><label class="lbl">Weight</label><input type="number" id="ed-${id}-wt" value="${e.weight}" min="0" inputmode="decimal"></div>
+      </div>
+      <div style="margin-bottom:10px"><label class="lbl">Notes</label><input type="text" id="ed-${id}-notes" value="${(e.notes||'').replace(/"/g,'&quot;')}"></div>
+      <div class="btn-row">
+        <button class="btn-gold" style="font-size:9px;padding:9px 16px;letter-spacing:2px" onclick="saveEdit(${id})">Save</button>
+        <button class="btn-ghost" onclick="cancelEdit()">Cancel</button>
+      </div>
+    </div>`;
+    return;
+  }
+  // Legacy summary entry: keep the original UI with the "Sets" field.
   row.outerHTML = `<div class="edit-wrap" id="edit-${id}">
     <div class="g2" style="margin-bottom:8px">
       <div><label class="lbl">Date</label><input type="date" id="ed-${id}-date" value="${e.date}"></div>
@@ -484,16 +562,27 @@ function startEdit(id) {
 
 function saveEdit(id) {
   const idx = logs.findIndex(l=>l.id===id); if (idx===-1) return;
+  const isPerSet = typeof logs[idx].set_number !== 'undefined';
   const ex = document.getElementById(`ed-${id}-ex`).value.trim();
-  const sets = document.getElementById(`ed-${id}-sets`).value.trim();
   const reps = document.getElementById(`ed-${id}-reps`).value.trim();
-  if (!ex||!sets||!reps) return;
-  logs[idx] = {...logs[idx],
-    date: document.getElementById(`ed-${id}-date`).value,
-    exercise: ex, sets, reps,
-    weight: document.getElementById(`ed-${id}-wt`).value.trim(),
-    notes: document.getElementById(`ed-${id}-notes`).value.trim()
-  };
+  if (isPerSet) {
+    if (!ex || !reps) return;
+    logs[idx] = {...logs[idx],
+      date: document.getElementById(`ed-${id}-date`).value,
+      exercise: ex, reps,
+      weight: document.getElementById(`ed-${id}-wt`).value.trim(),
+      notes: document.getElementById(`ed-${id}-notes`).value.trim()
+    };
+  } else {
+    const sets = document.getElementById(`ed-${id}-sets`).value.trim();
+    if (!ex || !sets || !reps) return;
+    logs[idx] = {...logs[idx],
+      date: document.getElementById(`ed-${id}-date`).value,
+      exercise: ex, sets, reps,
+      weight: document.getElementById(`ed-${id}-wt`).value.trim(),
+      notes: document.getElementById(`ed-${id}-notes`).value.trim()
+    };
+  }
   saveLogs(); renderAll(); if (currentView==='history') renderHistory();
   showFlash('Saved!');
   if (gasUrl && password) driveSave(true);
@@ -509,22 +598,46 @@ function delEntry(id) {
 }
 
 async function gasRequest(action, data) {
-  if (action === 'load') {
-    const res = await fetch(gasUrl + '?action=load&key=' + encodeURIComponent(password));
+  // GET actions: load (logs), load_templates
+  if (action === 'load' || action === 'load_templates') {
+    const res = await fetch(gasUrl + '?action=' + action + '&key=' + encodeURIComponent(password));
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
-    if (json.error) throw new Error(json.error);
-    return json;
-  } else {
-    const res = await fetch(gasUrl, {
-      method: 'POST',
-      body: JSON.stringify({action:'save', key:password, logs:data})
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
-    if (json.error) throw new Error(json.error);
+    if (json && json.error) throw new Error(json.error);
     return json;
   }
+  // POST actions: save (logs), save_templates
+  let payload;
+  if (action === 'save_templates') payload = {action:'save_templates', key:password, templates:data};
+  else                             payload = {action:'save',           key:password, logs:data};
+  const res = await fetch(gasUrl, {
+    method:'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const json = await res.json();
+  if (json && json.error) throw new Error(json.error);
+  return json;
+}
+
+// Push the local template set to the server (fire-and-forget, non-fatal).
+async function pushTemplates() {
+  if (!gasUrl || !password) return;
+  try { await gasRequest('save_templates', templates); } catch(e) { /* non-fatal */ }
+}
+
+// Merge server templates with local by id (union). If we held local-only
+// templates, push the union back so the server converges.
+function mergeTemplates(incoming) {
+  if (!Array.isArray(incoming)) return;
+  const merged = [...incoming];
+  templates.forEach(t => { if (!merged.find(m => m.id === t.id)) merged.push(t); });
+  const hadLocalExtras = merged.length > incoming.length;
+  templates = merged;
+  sl(TK, JSON.stringify(templates));
+  if (hadLocalExtras) pushTemplates();
+  if (currentView === 'plan') renderPlan();
 }
 
 function setStatus(elId, msg, ok) {
@@ -547,7 +660,9 @@ async function connectDrive() {
     } else {
       setStatus('connect-status','✓ Connected! No existing data yet.',true);
     }
-    showConnected(); renderAll(); showFlash('Drive connected!');
+    // Also pull saved templates from the server.
+    try { mergeTemplates(await gasRequest('load_templates')); } catch(e) {}
+    showConnected(); renderAll(); showFlash('Connected!');
   } catch(err) {
     const msg = err.message==='unauthorized' ? '✗ Wrong password' : '✗ '+err.message;
     setStatus('connect-status', msg, false);
@@ -559,28 +674,30 @@ function showConnected() {
   document.getElementById('drive-setup').style.display='none';
   document.getElementById('drive-connected').style.display='';
   document.getElementById('sync-badge').className='sync-badge connected';
-  document.getElementById('sync-badge').textContent='● Drive';
+  document.getElementById('sync-badge').textContent='● tinker01';
   updateDriveInfo();
 }
 
 function updateDriveInfo() {
-  document.getElementById('drive-info').innerHTML = logs.length + ' entries synced to Google Drive';
+  document.getElementById('drive-info').innerHTML = logs.length + ' entries synced to tinker01';
 }
 
 async function driveLoad(silent=false) {
   if (!gasUrl||!password) return;
-  if (!silent) setStatus('drive-status','Loading from Drive...',null);
+  if (!silent) setStatus('drive-status','Loading from tinker01...',null);
   try {
     const data = await gasRequest('load');
     if (Array.isArray(data)) {
       mergeLogs(data); renderAll();
       if (!silent) setStatus('drive-status','✓ Loaded '+data.length+' entries',true);
-      else showFlash('Loaded from Drive!');
+      else showFlash('Synced!');
       updateDriveInfo();
     }
+    // Also pull templates so they follow you across devices.
+    try { mergeTemplates(await gasRequest('load_templates')); } catch(e) {}
   } catch(err) {
     if (!silent) setStatus('drive-status','✗ '+err.message,false);
-    else showFlash('Drive load failed',false);
+    else showFlash('Sync failed',false);
   }
 }
 
@@ -592,8 +709,8 @@ async function driveSave(silent=false) {
   try {
     await gasRequest('save', logs);
     if (!silent) setStatus('drive-status','✓ Saved '+logs.length+' entries',true);
-    else showFlash('Saved to Drive!');
-    badge.className='sync-badge connected'; badge.textContent='● Drive';
+    else showFlash('Saved to tinker01!');
+    badge.className='sync-badge connected'; badge.textContent='● tinker01';
     updateDriveInfo();
   } catch(err) {
     if (!silent) setStatus('drive-status','✗ '+err.message,false);
@@ -608,24 +725,6 @@ function mergeLogs(incoming) {
   logs = merged; saveLogs();
 }
 
-async function deployToGitHub() {
-  if (!gasUrl||!password) { showFlash('Connect Drive first', false); return; }
-  setStatus('drive-status', 'Deploying to GitHub...', null);
-  try {
-    const res = await fetch(gasUrl, {
-      method: 'POST',
-      body: JSON.stringify({action:'deploy', key:password})
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
-    if (json.error) throw new Error(json.error);
-    setStatus('drive-status', '✓ Deployed to GitHub! Live in ~60 seconds.', true);
-    showFlash('Deployed!');
-  } catch(err) {
-    setStatus('drive-status', '✗ ' + err.message, false);
-  }
-}
-
 function reconnect() {
   const pw = document.getElementById('pw-2').value.trim();
   if (!pw) return;
@@ -634,12 +733,12 @@ function reconnect() {
 }
 
 function disconnectDrive() {
-  if (!confirm('Disconnect Drive? Your local data stays safe.')) return;
+  if (!confirm('Disconnect from tinker01? Your local data stays safe.')) return;
   gasUrl=''; password=''; sl(UK,''); sl(PK,'');
   document.getElementById('drive-setup').style.display='';
   document.getElementById('drive-connected').style.display='none';
   document.getElementById('sync-badge').className='sync-badge disconnected';
-  document.getElementById('sync-badge').textContent='No Drive';
+  document.getElementById('sync-badge').textContent='Offline';
 }
 
 function updateLastSession() {
@@ -660,11 +759,14 @@ function updateLastSession() {
   const days = Math.round((new Date() - new Date(lastDate)) / 86400000);
   const ago = days === 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago';
 
-  // Build the sets summary
+  // Build the sets summary — handle both legacy summary and per-set shapes.
   const rows = sessionEntries.map(e => {
     const w = e.weight ? `<span style="color:var(--gold);font-weight:700">${e.weight} lbs</span>` : `<span style="color:#444">bw</span>`;
     const notes = e.notes ? ` <span style="color:#444;font-size:10px">— ${e.notes}</span>` : '';
-    return `<div style="font-size:12px;color:var(--tx2);padding:2px 0">${w} × ${e.sets} sets × ${e.reps} reps${notes}</div>`;
+    const isPerSet = typeof e.set_number !== 'undefined';
+    return isPerSet
+      ? `<div style="font-size:12px;color:var(--tx2);padding:2px 0"><span style="color:var(--tx3);font-size:9px;letter-spacing:1px;margin-right:6px">SET ${e.set_number}</span>${w} × ${e.reps} reps${notes}</div>`
+      : `<div style="font-size:12px;color:var(--tx2);padding:2px 0">${w} × ${e.sets} sets × ${e.reps} reps${notes}</div>`;
   }).join('');
 
   content.innerHTML = `<div style="font-size:9px;color:var(--tx3);letter-spacing:1px;margin-bottom:4px">${lastDate} &nbsp;·&nbsp; ${ago}</div>${rows}`;
@@ -701,6 +803,497 @@ function importData() {
   } catch(e) {
     setStatus('import-status', '✗ Invalid data — check the pasted text', false);
   }
+}
+
+// ============================================================
+// PLAN TAB: templates, builder, step-by-step active workout
+// ============================================================
+
+// ---- Storage helpers (templates + in-progress workout are local-only in V1) ----
+function saveTemplates() {
+  sl(TK, JSON.stringify(templates));
+  pushTemplates();   // sync to server when connected (no-op otherwise)
+}
+function loadTemplates() {
+  try { const r = gl(TK); if (r) { const p = JSON.parse(r); if (Array.isArray(p)) return p; } } catch(e) {}
+  return [];
+}
+function saveCurrentWorkout() {
+  if (currentWorkout) sl(WK, JSON.stringify(currentWorkout));
+  else { try { localStorage.removeItem(WK); } catch(e) {} }
+}
+function loadCurrentWorkout() {
+  try { const r = gl(WK); if (r) return JSON.parse(r); } catch(e) {}
+  return null;
+}
+
+// HTML escape for safely embedding user-entered text into innerHTML / attributes.
+function escapeHTML(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// Populate the <datalist> used by builder rows for exercise autocomplete.
+function refreshExerciseList() {
+  const dl = document.getElementById('exercise-list');
+  if (dl) dl.innerHTML = getAllEx().map(e => `<option value="${escapeHTML(e)}"></option>`).join('');
+}
+
+// ---- Plan sub-view switching (list / builder / active) ----
+function setPlanSubView(v) {
+  planSubView = v;
+  if (v !== 'active') stopRestTimer();
+  ['list','builder','active'].forEach(n => {
+    const el = document.getElementById('plan-'+n);
+    if (el) el.style.display = n===v ? '' : 'none';
+  });
+  if (v === 'list')    renderTemplatesList();
+  if (v === 'builder') renderBuilder();
+  if (v === 'active')  renderActiveWorkout();
+}
+
+function renderPlan() {
+  refreshExerciseList();
+  setPlanSubView(planSubView || 'list');
+}
+
+// ---- Templates list (default Plan sub-view) ----
+function renderTemplatesList() {
+  const c = document.getElementById('templates-container');
+  // If there's a workout in progress and the user is on the list view, surface it.
+  let banner = '';
+  if (currentWorkout) {
+    const exIdx = currentWorkout.exercise_index;
+    const ex = currentWorkout.exercises[exIdx];
+    const exName = ex ? ex.exercise : '(none)';
+    banner = `
+      <div class="plan-card" onclick="setPlanSubView('active')" style="border-color:var(--gold)">
+        <div class="plan-card-main">
+          <div class="plan-card-name" style="color:var(--gold)">▶ In Progress</div>
+          <div class="plan-card-meta">${escapeHTML(currentWorkout.template_name || 'Ad-hoc')} · Ex ${exIdx+1}/${currentWorkout.exercises.length} (${escapeHTML(exName)})</div>
+        </div>
+        <div class="plan-card-actions"><button class="btn-ghost" onclick="event.stopPropagation();setPlanSubView('active')">Resume</button></div>
+      </div>`;
+  }
+  if (!templates.length) {
+    c.innerHTML = banner + `
+      <div class="empty">No saved templates yet.</div>
+      <div style="font-size:11px;color:var(--tx2);line-height:1.7;margin-top:8px">
+        Tap <b style="color:var(--gold)">+ Build New</b> to plan a workout. You can save it as a reusable template, or start it ad-hoc without saving.
+      </div>`;
+    return;
+  }
+  c.innerHTML = banner + templates.map(t => {
+    const exCt = t.exercises.length;
+    const setCt = t.exercises.reduce((a,e)=>a + (Number(e.target_sets)||0), 0);
+    return `<div class="plan-card">
+      <div class="plan-card-main" onclick="startWorkoutFromTemplate(${t.id})">
+        <div class="plan-card-name">${escapeHTML(t.name)}</div>
+        <div class="plan-card-meta">${exCt} exercise${exCt===1?'':'s'} · ${setCt} sets total · tap to start</div>
+      </div>
+      <div class="plan-card-actions">
+        <button class="btn-ghost" onclick="event.stopPropagation();startBuilder(${t.id})">Edit</button>
+        <button class="btn-ghost" style="color:var(--red);border-color:#f3c0bd" onclick="event.stopPropagation();deleteTemplate(${t.id})">×</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ---- Builder (create new or edit existing template, or build ad-hoc) ----
+function emptyBuilderRow() {
+  return { exercise: '', target_sets: '3', target_reps: '8', target_weight: '' };
+}
+
+function startBuilder(templateId) {
+  editingTemplateId = templateId || null;
+  const t = templateId ? templates.find(x => x.id === templateId) : null;
+  builderState = t
+    ? { name: t.name, exercises: t.exercises.map(e => ({...e})) }
+    : { name: '', exercises: [emptyBuilderRow()] };
+  document.getElementById('builder-title').textContent = t ? 'Edit Template' : 'Build Workout';
+  document.getElementById('builder-name').value = builderState.name;
+  document.getElementById('builder-status').innerHTML = '';
+  setPlanSubView('builder');
+}
+
+function renderBuilder() {
+  const c = document.getElementById('builder-rows-container');
+  c.innerHTML = builderState.exercises.map((e, i) => `
+    <div class="builder-row" id="brow-${i}">
+      <div class="builder-row-head">
+        <span class="builder-row-num">EX ${i+1}</span>
+        <button class="del-btn" onclick="removeBuilderRow(${i})">×</button>
+      </div>
+      <div class="fld">
+        <input type="text" list="exercise-list" placeholder="Exercise (e.g. Bench Press)"
+          value="${escapeHTML(e.exercise)}" oninput="updateBuilderRow(${i},'exercise',this.value)">
+      </div>
+      <div class="builder-grid">
+        <div><label class="lbl">Sets</label>
+          <input type="number" min="1" inputmode="numeric" placeholder="3"
+            value="${escapeHTML(e.target_sets)}" oninput="updateBuilderRow(${i},'target_sets',this.value)"></div>
+        <div><label class="lbl">Reps</label>
+          <input type="number" min="1" inputmode="numeric" placeholder="8"
+            value="${escapeHTML(e.target_reps)}" oninput="updateBuilderRow(${i},'target_reps',this.value)"></div>
+        <div><label class="lbl">Weight (opt)</label>
+          <input type="number" min="0" inputmode="decimal" placeholder="135"
+            value="${escapeHTML(e.target_weight)}" oninput="updateBuilderRow(${i},'target_weight',this.value)"></div>
+      </div>
+    </div>`).join('');
+}
+
+function updateBuilderRow(idx, field, value) {
+  if (!builderState.exercises[idx]) return;
+  builderState.exercises[idx][field] = value;
+}
+
+function addBuilderRow() {
+  builderState.exercises.push(emptyBuilderRow());
+  renderBuilder();
+}
+
+function removeBuilderRow(idx) {
+  builderState.exercises.splice(idx, 1);
+  if (builderState.exercises.length === 0) builderState.exercises.push(emptyBuilderRow());
+  renderBuilder();
+}
+
+function cancelBuilder() {
+  builderState = { name: '', exercises: [] };
+  editingTemplateId = null;
+  setPlanSubView('list');
+}
+
+function readBuilderFromUI() {
+  builderState.name = document.getElementById('builder-name').value.trim();
+}
+
+function validBuilderExercises() {
+  return builderState.exercises.filter(e =>
+    e.exercise && e.exercise.trim() &&
+    Number(e.target_sets) > 0 && Number(e.target_reps) > 0
+  );
+}
+
+function saveTemplateFromBuilder() {
+  readBuilderFromUI();
+  if (!builderState.name) {
+    setStatus('builder-status', '✗ Give the template a name to save', false);
+    return;
+  }
+  const valid = validBuilderExercises();
+  if (!valid.length) {
+    setStatus('builder-status', '✗ Add at least one exercise with sets & reps', false);
+    return;
+  }
+  const tpl = {
+    id: editingTemplateId || Date.now(),
+    name: builderState.name,
+    exercises: valid.map(e => ({
+      exercise: e.exercise.trim(),
+      target_sets: e.target_sets,
+      target_reps: e.target_reps,
+      target_weight: e.target_weight
+    }))
+  };
+  if (editingTemplateId) {
+    const i = templates.findIndex(t => t.id === editingTemplateId);
+    if (i >= 0) templates[i] = tpl; else templates.unshift(tpl);
+  } else {
+    templates.unshift(tpl);
+  }
+  saveTemplates();
+  showFlash(editingTemplateId ? 'Template updated!' : 'Template saved!');
+  cancelBuilder();
+}
+
+function deleteTemplate(id) {
+  const t = templates.find(x => x.id === id);
+  if (!t) return;
+  if (!confirm(`Delete template "${t.name}"?`)) return;
+  templates = templates.filter(x => x.id !== id);
+  saveTemplates();
+  renderTemplatesList();
+}
+
+// ---- Starting a workout (from builder OR from a saved template) ----
+function startWorkoutFromBuilder() {
+  if (currentWorkout && !confirm('You have a workout in progress. Discard it and start a new one?')) return;
+  if (currentWorkout) currentWorkout = null;
+  readBuilderFromUI();
+  const valid = validBuilderExercises();
+  if (!valid.length) {
+    setStatus('builder-status', '✗ Add at least one exercise', false);
+    return;
+  }
+  startWorkout({ template_id: null, template_name: builderState.name || null, exercises: valid });
+}
+
+function startWorkoutFromTemplate(id) {
+  if (currentWorkout && !confirm('You have a workout in progress. Discard it and start a new one?')) return;
+  if (currentWorkout) currentWorkout = null;
+  const t = templates.find(x => x.id === id);
+  if (!t) return;
+  startWorkout({ template_id: t.id, template_name: t.name, exercises: t.exercises });
+}
+
+function startWorkout({ template_id, template_name, exercises }) {
+  currentWorkout = {
+    id: Date.now(),
+    date: todayStr(),
+    template_id, template_name,
+    started_at: new Date().toISOString(),
+    exercise_index: 0,
+    exercises: exercises.map(e => ({
+      exercise: e.exercise.trim ? e.exercise.trim() : e.exercise,
+      target_sets: Number(e.target_sets) || 0,
+      target_reps: e.target_reps,
+      target_weight: e.target_weight,
+      sets_done: []
+    }))
+  };
+  saveCurrentWorkout();
+  setPlanSubView('active');
+}
+
+// Build the "last time" panel for an exercise — most recent PRIOR session
+// (excludes the current in-progress workout), same idea as the Log page hint.
+function activeLastSessionHTML(exName) {
+  if (!exName) return '';
+  const wid = currentWorkout ? currentWorkout.id : null;
+  const entries = logs
+    .filter(l => l.exercise && l.exercise.toLowerCase() === exName.toLowerCase() && l.workout_id !== wid)
+    .sort((a,b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id));
+  if (!entries.length) {
+    return `<div style="font-size:11px;color:var(--tx3);margin-bottom:16px">No prior history for ${escapeHTML(exName)}.</div>`;
+  }
+  const lastDate = entries[0].date;
+  const session = entries.filter(e => e.date === lastDate);
+  const days = Math.round((new Date() - new Date(lastDate)) / 86400000);
+  const ago = isNaN(days) ? '' : (days === 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago');
+  const rows = session.map(e => {
+    const w = e.weight ? `<span style="color:var(--gold);font-weight:700">${escapeHTML(e.weight)} lbs</span>` : `<span style="color:var(--tx3)">bw</span>`;
+    const notes = e.notes ? ` <span style="color:var(--tx3);font-size:10px">— ${escapeHTML(e.notes)}</span>` : '';
+    const isPerSet = typeof e.set_number !== 'undefined';
+    return isPerSet
+      ? `<div style="font-size:12px;color:var(--tx2);padding:2px 0"><span style="color:var(--tx3);font-size:9px;letter-spacing:1px;margin-right:6px">SET ${e.set_number}</span>${w} × ${escapeHTML(e.reps)} reps${notes}</div>`
+      : `<div style="font-size:12px;color:var(--tx2);padding:2px 0">${w} × ${escapeHTML(e.sets)} sets × ${escapeHTML(e.reps)} reps${notes}</div>`;
+  }).join('');
+  return `<div style="background:var(--bg2);border:1px solid var(--bdr);padding:10px 12px;margin-bottom:16px">
+    <div style="font-size:9px;letter-spacing:2px;color:var(--tx3);text-transform:uppercase;margin-bottom:6px">Last time · ${escapeHTML(lastDate)}${ago ? ' · ' + ago : ''}</div>
+    ${rows}
+  </div>`;
+}
+
+// ---- Active workout: step-by-step UI + per-set logging ----
+function renderActiveWorkout() {
+  const c = document.getElementById('active-workout-content');
+  if (!currentWorkout) {
+    c.innerHTML = '<div class="empty">No active workout.</div>';
+    return;
+  }
+  const w = currentWorkout;
+  const idx = w.exercise_index;
+  const ex = w.exercises[idx];
+  if (!ex) { c.innerHTML = '<div class="empty">All exercises complete.</div>'; return; }
+
+  const setNum    = ex.sets_done.length + 1;
+  const totalSets = ex.target_sets;
+  const lastSet   = ex.sets_done[ex.sets_done.length - 1];
+  const defaultWt   = lastSet ? lastSet.weight : (ex.target_weight || '');
+  const defaultReps = lastSet ? lastSet.reps   : (ex.target_reps   || '');
+  const isLastSet = setNum === totalSets;
+  const isLastEx  = idx === w.exercises.length - 1;
+  const btnLabel = isLastSet
+    ? (isLastEx ? 'Log Set → Finish Workout' : 'Log Set → Next Exercise')
+    : 'Log Set';
+
+  // One progress dot per exercise: filled for done, accent for current.
+  const dots = w.exercises.map((_, i) => {
+    const cls = i < idx ? 'done' : (i === idx ? 'active' : '');
+    return `<div class="progress-dot ${cls}"></div>`;
+  }).join('');
+
+  // Sets-done summary for the current exercise (handles logged + skipped sets).
+  const setsRows = ex.sets_done.length
+    ? ex.sets_done.map((s, i) => {
+        if (s.skipped) {
+          return `<div class="set-row"><div class="set-row-num">SET ${i+1}</div><div class="set-row-vals" style="color:var(--tx3)">skipped</div></div>`;
+        }
+        return `<div class="set-row done">
+          <div class="set-row-num">SET ${i+1}</div>
+          <div class="set-row-vals">
+            ${s.weight ? `<span class="entry-w">${escapeHTML(s.weight)} lbs</span>` : '<span class="entry-bw">bodyweight</span>'}
+            <span style="color:var(--tx3);margin:0 4px">×</span> ${escapeHTML(s.reps)} reps
+            ${s.notes ? `<span class="entry-notes">— ${escapeHTML(s.notes)}</span>` : ''}
+          </div>
+        </div>`;
+      }).join('')
+    : '<div class="empty">No sets logged yet for this exercise.</div>';
+
+  c.innerHTML = `
+    <div class="workout-summary">
+      ${w.template_name ? `<b>${escapeHTML(w.template_name)}</b> · ` : ''}
+      <b>Exercise ${idx+1} of ${w.exercises.length}</b> · ${escapeHTML(w.date)}
+      <div class="progress-bar">${dots}</div>
+    </div>
+
+    <div class="active-ex-card">
+      <div class="active-ex-eyebrow">Current Exercise</div>
+      <div class="active-ex-name">${escapeHTML(ex.exercise)}</div>
+      <div class="active-ex-target">
+        Target: ${escapeHTML(totalSets)} sets × ${escapeHTML(ex.target_reps)} reps${ex.target_weight ? ' @ ' + escapeHTML(ex.target_weight) + ' lbs' : ''}
+      </div>
+      <div class="active-set-counter">Set ${setNum} of ${totalSets}</div>
+    </div>
+
+    ${activeLastSessionHTML(ex.exercise)}
+
+    <div id="rest-timer" style="display:none"></div>
+
+    <div class="g2">
+      <div><label class="lbl">Reps</label>
+        <input type="number" id="set-reps" min="0" inputmode="numeric" value="${escapeHTML(defaultReps)}"></div>
+      <div><label class="lbl">Weight lbs</label>
+        <input type="number" id="set-weight" min="0" inputmode="decimal" value="${escapeHTML(defaultWt)}"></div>
+    </div>
+    <div class="fld"><label class="lbl">Notes (optional)</label>
+      <input type="text" id="set-notes" placeholder="form felt off, new PR..."></div>
+
+    <button class="btn-gold" style="width:100%;padding:14px" onclick="logSet()">${btnLabel}</button>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="skipSet()">Skip Set</button>
+      <button class="btn-ghost" onclick="skipExercise()">Skip Exercise</button>
+      <button class="btn-ghost" style="color:var(--red);border-color:#f3c0bd" onclick="cancelActiveWorkout()">End Workout</button>
+    </div>
+
+    <div style="margin-top:18px">
+      <div class="sec-lbl">Sets done — ${escapeHTML(ex.exercise)}</div>
+      ${setsRows}
+    </div>`;
+}
+
+function logSet() {
+  if (!currentWorkout) return;
+  const reps   = document.getElementById('set-reps').value.trim();
+  const weight = document.getElementById('set-weight').value.trim();
+  const notes  = document.getElementById('set-notes').value.trim();
+  if (!reps) { showFlash('Enter reps', false); return; }
+
+  const w   = currentWorkout;
+  const idx = w.exercise_index;
+  const ex  = w.exercises[idx];
+  const setNum = ex.sets_done.length + 1;
+
+  // Append per-set entry to logs (existing sync picks it up).
+  // Shape: presence of set_number flags this as a per-set entry vs the legacy summary shape.
+  logs.unshift({
+    id: Date.now(),
+    date: w.date,
+    exercise: ex.exercise,
+    set_number: setNum,
+    reps,
+    weight,
+    notes,
+    workout_id: w.id
+  });
+  saveLogs();
+  if (gasUrl && password) driveSave(true);
+
+  // Update the in-progress workout state.
+  ex.sets_done.push({ reps, weight, notes });
+  if (ex.sets_done.length >= ex.target_sets) {
+    w.exercise_index++;
+    if (w.exercise_index >= w.exercises.length) {
+      finishWorkout();
+      return;
+    }
+  }
+  saveCurrentWorkout();
+  renderActiveWorkout();
+  startRestTimer();   // begin counting rest after logging a set
+
+  // Keep the Log tab / PRs in sync since they share the same logs array.
+  renderToday(); renderPRs();
+  refreshExerciseList();
+}
+
+// Skip just the current set (logs nothing, marks the slot skipped, advances).
+function skipSet() {
+  if (!currentWorkout) return;
+  const w = currentWorkout, ex = w.exercises[w.exercise_index];
+  ex.sets_done.push({ skipped: true });
+  if (ex.sets_done.length >= ex.target_sets) {
+    w.exercise_index++;
+    if (w.exercise_index >= w.exercises.length) { finishWorkout(); return; }
+  }
+  saveCurrentWorkout();
+  stopRestTimer();
+  renderActiveWorkout();
+}
+
+function skipExercise() {
+  if (!currentWorkout) return;
+  if (!confirm('Skip this exercise? It will be marked done with no sets logged.')) return;
+  currentWorkout.exercise_index++;
+  stopRestTimer();
+  if (currentWorkout.exercise_index >= currentWorkout.exercises.length) {
+    finishWorkout();
+    return;
+  }
+  saveCurrentWorkout();
+  renderActiveWorkout();
+}
+
+// ---- Rest timer (counts up from the moment a set is logged) ----
+let restTimerStart = null, restTimerInterval = null;
+function startRestTimer() {
+  restTimerStart = Date.now();
+  if (restTimerInterval) clearInterval(restTimerInterval);
+  updateRestTimer();
+  restTimerInterval = setInterval(updateRestTimer, 1000);
+}
+function updateRestTimer() {
+  const el = document.getElementById('rest-timer');
+  if (!el || !restTimerStart) return;
+  const s = Math.floor((Date.now() - restTimerStart) / 1000);
+  const mm = Math.floor(s / 60), ss = s % 60;
+  el.style.display = '';
+  el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid var(--bdr);padding:8px 12px;margin-bottom:12px">
+    <span style="font-size:9px;letter-spacing:2px;color:var(--tx3);text-transform:uppercase">Rest</span>
+    <span style="font-size:18px;font-weight:700;color:var(--gold)">${mm}:${String(ss).padStart(2,'0')}</span>
+  </div>`;
+}
+function stopRestTimer() {
+  if (restTimerInterval) clearInterval(restTimerInterval);
+  restTimerInterval = null; restTimerStart = null;
+  const el = document.getElementById('rest-timer');
+  if (el) { el.style.display = 'none'; el.innerHTML = ''; }
+}
+
+function finishWorkout() {
+  const w = currentWorkout;
+  const totalSets = w ? logs.filter(l => l.workout_id === w.id).length : 0;
+  currentWorkout = null;
+  saveCurrentWorkout();
+  showFlash(`Workout complete! ${totalSets} set${totalSets===1?'':'s'} logged.`);
+  planSubView = 'list';
+  setPlanSubView('list');
+}
+
+function cancelActiveWorkout() {
+  if (!currentWorkout) { setPlanSubView('list'); return; }
+  const setsLogged = logs.filter(l => l.workout_id === currentWorkout.id).length;
+  const msg = setsLogged
+    ? `End workout now? ${setsLogged} logged set${setsLogged===1?'':'s'} stay in history.`
+    : 'End workout? No sets were logged.';
+  if (!confirm(msg)) return;
+  currentWorkout = null;
+  saveCurrentWorkout();
+  showFlash('Workout ended.');
+  planSubView = 'list';
+  setPlanSubView('list');
 }
 
 document.getElementById('f-date').addEventListener('change', renderAll);
