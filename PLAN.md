@@ -1,7 +1,7 @@
 # Iron Log — plan
 
-**Next up:** Replace the page in `tinker01-stacks` with a pointer to this
-repo, then run the next real deploy through `./deploy.sh`.
+**Next up:** Land this repo's PR #4 and `tinker01-stacks` PR #1 together, then
+run the next real deploy through `./deploy.sh`.
 
 Statuses: `[todo]` `[doing]` `[done]` `[blocked]`
 
@@ -18,9 +18,9 @@ Statuses: `[todo]` `[doing]` `[done]` `[blocked]`
 ## Milestone 2 — One source of truth
 
 - [done] Decide the canonical home for the page: this repo (see Decisions)
-- [todo] In `tinker01-stacks`, replace `caddy/sites/ironlog/index.html` with a
+- [doing] In `tinker01-stacks`, replace `caddy/sites/ironlog/index.html` with a
   README pointing here, and ignore that path so the box's copy can't be
-  committed there
+  committed there (`tinker01-stacks` PR #1, open)
 - [doing] Script the deploy: `deploy.sh` does backup, upload, swap into place
   and checksum checks. `--check` is verified against production; the upload
   path hasn't run for real yet

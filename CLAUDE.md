@@ -31,8 +31,8 @@ deploy. The other copies are deploy targets and are never edited directly:
 - `~/stacks/caddy/sites/ironlog/index.html` on tinker01. `~/stacks` is
   **not** a git checkout, so edits made there are recorded nowhere.
 - `caddy/sites/ironlog/index.html` in `doublej812/tinker01-stacks`, until
-  it's replaced with a pointer here (see `PLAN.md`). Until then, keep it
-  identical after each deploy.
+  `tinker01-stacks` PR #1 replaces it with a pointer here. Until that lands,
+  keep it identical after each deploy.
 
 ## Testing
 
